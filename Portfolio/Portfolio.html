@@ -1,0 +1,841 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maureen | Software Engineer</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --dark-color: #0a1128;
+            --light-color: #f4f4f4;
+            --accent-color: #4fc3dc;
+        }
+        
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgb(231, 232, 236);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Home Section */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            width: 90%;
+            gap: 3rem;
+        }
+
+        /* Career Board */
+        .career-board {
+            flex: 1;
+            background-color: rgb(247, 248, 253);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .career-board h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .career-board ul {
+            list-style-type: none;
+        }
+
+        .career-board li {
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed #eee;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .career-board li:before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        /* Profile Picture */
+        .profile-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-frame {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 5px solid var(--primary-color);
+            padding: 5px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: rgb(245, 236, 236);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .download-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* About Section */
+        #about {
+            background-color: var(--light-color);
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--secondary-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+        }
+        
+        .about-content {
+            display: flex;
+            gap: 2rem;
+            position: relative;
+        }
+
+        /* Vertical line separator */
+        .about-content::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            height: 100%;
+            width: 1px;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                var(--primary-color),
+                transparent
+            );
+        }
+
+        .about-text {
+            width: 48%;
+            padding-right: 2rem;
+        }
+
+        .skills {
+            width: 48%;
+            padding-left: 2rem;
+        }
+        
+        .skills h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill {
+            background-color: rgb(245, 245, 250);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(124, 111, 111, 0.1);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Education Section */
+        .education-item {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .education-degree {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .education-date {
+            background: #e0f2fe;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .education-description {
+            color: #555;
+        }
+        
+        /* Experience Section */
+        .experience-item {
+            margin-bottom: 30px;
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .experience-position {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .experience-responsibilities {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .experience-responsibilities li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .experience-responsibilities li::before {
+            content: "▹";
+            position: absolute;
+            left: -15px;
+            color: var(--primary-color);
+        }
+        
+        /* Interests Section */
+        .interests-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .interests-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .interests-subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .interest-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--accent-color);
+        }
+        
+        .interest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .interest-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .interest-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .interest-desc {
+            color: #64748b;
+        }
+
+        /* Projects Section */
+        #projects {
+            background-color: rgb(225, 229, 235);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .project-img {
+            height: 200px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .project-info {
+            padding: 1.5rem;
+        }
+        
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .project-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        /* Contact Section */
+        #contact {
+            background-color: var(--light-color);
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .contact-form {
+            flex: 2;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .social-links a {
+            color: var(--dark-color);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--dark-color);
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-container {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            
+            .career-board {
+                width: 100%;
+                margin-top: 2rem;
+            }
+            
+            .profile-frame {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-content::after {
+                display: none;
+            }
+            
+            .about-text, .skills {
+                width: 100%;
+                padding: 0;
+            }
+            
+            .skills {
+                margin-top: 2rem;
+                padding-top: 2rem;
+                border-top: 1px dashed var(--primary-color);
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            #home h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .interests-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Hello there! Welcome to my Portfolio.</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero-container">
+            <!-- Writing board on the left -->
+            <div class="career-board">
+                <h2>Software Engineering Journey</h2>
+                <ul>
+                    <li>Full stack development</li>
+                    <li>Problem solving enthusiast</li>
+                    <li>Clean code advocate</li>
+                    <li>Continuous learner</li>
+                    <li>Open source contributor</li>
+                </ul>
+            </div>
+            
+                 <!-- Circular profile picture on the right -->
+        <div class="profile-container">
+          <div class="profile-frame">
+                <img src="pics/profile pic.jpg" alt="Maureen's Profile" class="profile-pic">
+            </div>
+
+                <h1>Hi, I'm Maureen</h1>
+                <p>Aspiring Software Engineer, transforming ideas into web apps through technical skills and creative problem solving.</p>
+                <div class="button-group">
+                    <a href="path/to/Maureen-CV2.pdf" class="download-btn" download>Download CV (PDF)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- About Me & Skills Side-by-Side -->
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Hello! I'm a Software Engineering student at PLP Academy, leveraging my background in Media Science and digital marketing to build innovative digital solutions. My unique combination of technical skills and analytical thinking allows me to bridge the gap between data and business decisions.</p>
+                    <p>With experience in both digital marketing and data analysis, I bring a versatile skill set to any technical team. I'm passionate about creating data driven solutions and user friendly applications.</p>
+                </div>
+                
+                <div class="skills">
+                    <h3>Skills</h3>
+                    <div class="skills-list">
+                        <div class="skill">JavaScript</div>
+                        <div class="skill">HTML</div>
+                        <div class="skill">CSS</div>
+                        <div class="skill">Python</div>
+                        <div class="skill">Data Analysis</div>
+                        <div class="skill">SQL</div>
+                        <div class="skill">Digital Marketing</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Education Section -->
+        <section id="education">
+            <h2 class="section-title">Education Background</h2>
+            <div class="education-item">
+                <div class="education-header">
+                    <h3>Zalego Academy</h3>
+                    <span class="education-date">2020 - 2022</span>
+                </div>
+                <p class="education-degree">Diploma of Science in Media Science</p>
+                <p class="education-description">
+                    Specialized in digital media technologies, data visualization, and media analytics. 
+                    Completed coursework in statistical analysis, data presentation, and multimedia storytelling.
+                    Graduated with honors for outstanding performance in data-driven media projects.
+                </p>
+            </div>
+            
+            <div class="education-item">
+                <div class="education-header">
+                    <h3>Coursera</h3>
+                    <span class="education-date">2023</span>
+                </div>
+                <p class="education-degree">Digital Marketing and Analytics Certification</p>
+                <p class="education-description">
+                    Comprehensive program covering digital marketing strategies, SEO optimization, 
+                    web analytics, and data-driven decision making. Mastered tools including 
+                    Google Analytics, SEMrush, and data visualization platforms.
+                </p>
+            </div>
+        </section>
+        
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="experience-item">
+                <div class="experience-header">
+                    <h3>Research Plus Africa | Clerk Master | Consumer Insight | GeoPoll</h3>
+                    <span class="experience-date">2023 - Present</span>
+                </div>
+                <p class="experience-position">Junior Data Analyst</p>
+                <ul class="experience-responsibilities">
+                    <li>Processed and analyzed large datasets from market research surveys using Python and SQL</li>
+                    <li>Developed interactive dashboards in Tableau that improved client reporting efficiency by 40%</li>
+                    <li>Implemented data cleaning pipelines that reduced processing time by 30%</li>
+                    <li>Conducted statistical analysis to identify consumer behavior patterns and market trends</li>
+                    <li>Collaborated with cross-functional teams to deliver actionable insights to clients</li>
+                </ul>
+            </div>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <h3>Step Wise Foundation</h3>
+                    <span class="experience-date">2023</span>
+                </div>
+                <p class="experience-position">Assistant Digital Marketer</p>
+                <ul class="experience-responsibilities">
+                    <li>Managed social media campaigns that increased engagement by 25%</li>
+                    <li>Optimized SEO strategies resulting in 30% growth in organic traffic</li>
+                    <li>Created data visualizations to track and report on campaign performance</li>
+                    <li>Developed content strategies based on analytics insights</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Interests Section -->
+        <section id="interests">
+            <div class="interests-header">
+                <h2 class="interests-title">My Software Engineering Passions</h2>
+                <p class="interests-subtitle">Exploring the intersection of code, creativity, and problem-solving</p>
+            </div>
+            
+            <div class="interests-grid">
+                <!-- Card 1 -->
+                <div class="interest-card">
+                    <div class="interest-icon">💻</div>
+                    <h3 class="interest-title">Full-Stack Development</h3>
+                    <p class="interest-desc">
+                        Building end-to-end web applications with modern frameworks like React and Node.js.
+                        Passionate about creating seamless user experiences with clean, maintainable code.
+                    </p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="interest-card">
+                    <div class="interest-icon">🤖</div>
+                    <h3 class="interest-title">AI & Machine Learning</h3>
+                    <p class="interest-desc">
+                        Exploring Python-based AI solutions and NLP applications.
+                        Fascinated by how algorithms can solve real world problems.
+                    </p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="interest-card">
+                    <div class="interest-icon">🔍</div>
+                    <h3 class="interest-title">Problem Solving</h3>
+                    <p class="interest-desc">
+                        Enjoy tackling complex problems through data structures and algorithms.
+                        Regular participant in coding challenges and hackathons.
+                    </p>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="interest-card">
+                    <div class="interest-icon">📊</div>
+                    <h3 class="interest-title">Data Visualization</h3>
+                    <p class="interest-desc">
+                        Transforming raw data into meaningful insights using tools like Tableau and D3.js.
+                        Believe in data driven decision making.
+                    </p>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="interest-card">
+                    <div class="interest-icon">🌐</div>
+                    <h3 class="interest-title">Open Source</h3>
+                    <p class="interest-desc">
+                        Contributing to meaningful projects and learning from global developer communities.
+                        Advocate for collaborative coding and knowledge sharing.
+                    </p>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="interest-card">
+                    <div class="interest-icon">📱</div>
+                    <h3 class="interest-title">Mobile Development</h3>
+                    <p class="interest-desc">
+                        Building cross-platform mobile apps with React Native.
+                        Interested in the unique challenges of mobile user interfaces.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2 class="section-title">Aspiring Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('pics/card-1-img.jpg');"></div>
+                    <div class="project-info">
+                        <h3>E-commerce Website</h3>
+                        <p>A full stack e-commerce platform with product listings, cart functionality, and user authentication.</p>
+                        <div class="project-links">
+                            <a href="https://www.amazon.com" target="_blank">Shop on Vivis Thrift</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('pics/card-2-img.jpg');"></div>
+                    <div class="project-info">
+                        <h3>AI Chat Box</h3>
+                        <p>A mental wellness companion available 24/7. Designed with empathy and advanced NLP, this application offers judgment free conversations, personalized coping strategies, and immediate emotional support.</p>
+                        <div class="project-links">
+                            <a href="#" target="_blank">Mental Health Chat box</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('pics/card-3-img.jpg');"></div>
+                    <div class="project-info">
+                        <h3>Data Analytic Application</h3>
+                        <p>This application transforms complex datasets into clear visual insights, empowering businesses to make data-driven decisions with confidence. Featuring interactive charts, real-time reporting, and predictive analytics, it reveals hidden patterns and opportunities at a glance turning raw numbers into strategic action.</p>
+                        <div class="project-links">
+                            <a href="#" target="_blank">Data Analysis</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2 class="section-title">Your Message Awaits</h2>
+            <div class="contact-container">
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+                <div class="contact-info">
+                    <p>Need help? I am available to assist just send me a message!</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>First, solve the problem. Then, write the code. Designed by Maureen</p>
+    </footer>
+</body>
+</html>
